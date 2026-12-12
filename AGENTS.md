@@ -49,7 +49,7 @@ cd api && python -m pip install -r requirements-dev.txt
 cd frontend && npx tsc --noEmit --listFiles | grep -E "(api|lib)" || echo "Check imports!"
 
 # Verify all components compile
-cd frontend && npm run build --dry-run 2>&1 | grep -E "(error|Error)" || echo "Build OK"
+cd frontend && npm run build
 ```
 
 ## API Endpoints

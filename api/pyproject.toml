@@ -16,8 +16,7 @@ disallow_untyped_decorators = true
 module = [
     "matplotlib.*",
     "reportlab.*",
-    "detection.*",
-    "data.*"
+    "detection.*"
 ]
 ignore_missing_imports = true
 
