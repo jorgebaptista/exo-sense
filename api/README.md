@@ -4,7 +4,7 @@ FastAPI backend for exoplanet detection and analysis.
 
 ## Overview
 
-The `/analyze` endpoint now streams uploaded light curves through the shared `ml` package:
+The `/analyze/` endpoint processes an uploaded CSV in memory using the shared `ml` package.
 
 1. Light curves are parsed and validated.
 2. The trained `ExoplanetModel` generates a probability-based classification and feature vector.
@@ -14,29 +14,33 @@ The first call to the model will lazily train a scikit-learn classifier (or load
 
 ## Development
 
+From `api/` in an activated Python 3.11 virtual environment, install the model
+in editable mode so it can locate the bundled classifier.
+
 ```bash
-# Install dependencies
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
-
-# Start development server (like npm run dev for Next.js)
+python -m pip install -e ../ml -r requirements.txt -r requirements-dev.txt
 uvicorn main:app --reload --port 8000
-
-# Run type checking
-mypy . --strict
-
-# Run linting
-ruff check .
-ruff format --check .
-
-# Run tests
-pytest tests/ -v --cov=.
 ```
+
+## Local Docker run
+
+Build from the repository root so Docker can include both the API and ML package.
+
+```bash
+docker build -f api/Dockerfile -t exosense-api .
+docker run --rm -p 127.0.0.1:8080:8080 exosense-api
+```
+
+Check [the health endpoint](http://127.0.0.1:8080/healthz) for `{"status":"ok"}`.
+The image includes the repository's trained classifier. The Dockerfile's
+[build context rules](Dockerfile.dockerignore) exclude local uploads and datasets.
 
 ## API Endpoints
 
 - `GET /healthz` - Health check
-- `POST /analyze` - Analyze a light curve with the ML classifier
-- `POST /report` - Generate PDF report
+- `POST /analyze/` - Submit a CSV with numeric `time` and `flux` columns in the `file` form field.
+- `POST /analyze/batch` - Submit up to ten CSV files.
+- `POST /report/generate` - Send a complete analysis response to create a PDF in `storage/reports/`.
 
-See [AGENTS.md](../AGENTS.md) for full API contract.
+See the [local API docs](http://127.0.0.1:8000/docs) for request schemas and
+the [architecture notes](../docs/architecture.md) for prototype limits.

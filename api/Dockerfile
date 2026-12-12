@@ -1,35 +1,19 @@
-# Use Python 3.11 slim image for smaller size
 FROM python:3.11-slim
 
-# Set working directory
 WORKDIR /app
 
-# Install system dependencies for scientific libraries
-RUN apt-get update && apt-get install -y \
-    gcc \
-    g++ \
-    && rm -rf /var/lib/apt/lists/*
-
-# Copy requirements first for better caching
-COPY requirements.txt requirements-dev.txt ./
-
-# Install Python dependencies
+COPY api/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy and install the ML package
-COPY ../ml /tmp/ml
-WORKDIR /tmp/ml
-RUN pip install --no-cache-dir -e .
+# The model locates /ml/artifacts relative to the installed source directory.
+COPY ml/ /ml/
+RUN pip install --no-cache-dir -e /ml
 
-# Return to app directory and copy application code
-WORKDIR /app
-COPY . .
+COPY api/ ./
+RUN python -c "from main import app; from detection import ExoplanetModel; ExoplanetModel(auto_train=False)"
 
-# Create storage directories
-RUN mkdir -p storage/uploads storage/plots storage/reports
-
-# Expose port (Cloud Run uses PORT env variable)
+ENV PORT=8080
 EXPOSE 8080
-
-# Run the application
-CMD exec uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}
+HEALTHCHECK --interval=10s --timeout=5s --start-period=30s \
+    CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:$PORT/healthz', timeout=4)"
+CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port \"$PORT\""]

@@ -2,18 +2,7 @@
  * API configuration and client for ExoSense backend
  */
 
-// API Base URL - automatically detects environment
-const getApiUrl = (): string => {
-  // In production, use the Google Cloud Run deployment URL
-  if (process.env.NODE_ENV === 'production') {
-    return process.env.NEXT_PUBLIC_API_URL || 'https://exosense-api-cafou2s4qq-ew.a.run.app';
-  }
-  
-  // In development, use local API
-  return process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
-};
-
-export const API_BASE_URL = getApiUrl();
+export const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000';
 
 export interface AnalysisResult {
   exoplanet_detected: boolean;

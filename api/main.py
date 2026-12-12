@@ -11,18 +11,9 @@ app = FastAPI(
     version="0.1.0",
 )
 
-# CORS Configuration
-# Add production Vercel URL after deployment
-allowed_origins = [
-    "http://localhost:3000",  # Local development
-    "https://exosense.vercel.app",  # Your desired Vercel domain
-    "https://exo-sense.vercel.app",  # Alternative domain
-]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=allowed_origins,
-    allow_credentials=True,
+    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
     allow_methods=["GET", "POST"],
     allow_headers=["*"],
 )

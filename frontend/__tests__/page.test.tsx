@@ -1,4 +1,6 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import Home from '../app/page'
 
 // Mock Next.js Image component
@@ -16,8 +18,23 @@ describe('Home Page', () => {
     
     // Check if the page contains ExoSense content
     expect(screen.getByText('ExoSense')).toBeInTheDocument()
-    expect(screen.getByText('Hunt for Exoplanets with AI')).toBeInTheDocument()
-    expect(screen.getByText('Upload light curve data to detect potential exoplanets using machine learning')).toBeInTheDocument()
+    expect(screen.getByText(/All results are simulated/)).toBeInTheDocument()
+  })
+
+  it('loads the bundled light curve and labels the simulated result', async () => {
+    const originalFetch = global.fetch
+    global.fetch = jest.fn(async (path: RequestInfo | URL) => {
+      const csv = readFileSync(join(process.cwd(), 'public', String(path)), 'utf8')
+      return { ok: true, blob: async () => new Blob([csv]) } as Response
+    })
+    try {
+      render(<Home />)
+      fireEvent.click(screen.getByRole('button', { name: /use demo light curve/i }))
+      expect(await screen.findByRole('heading', { name: /simulated result/i }, { timeout: 3500 })).toBeInTheDocument()
+      expect(global.fetch).toHaveBeenCalledWith('/sample-data/synthetic_light_curve.csv')
+    } finally {
+      global.fetch = originalFetch
+    }
   })
 
   it('has the upload section', () => {

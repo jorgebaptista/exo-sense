@@ -1,45 +1,51 @@
 # ExoSense
 
-> Making sense of distant worlds through open NASA data and AI.
+ExoSense is a completed hackathon prototype for exploring stellar brightness
+over time. The project is parked for local use. There are two ways to try it.
 
-**ExoSense** is a web platform that analyzes stellar light curves from NASA missions (TESS/Kepler) to detect and vet exoplanet candidates. Built for rapid exploration with transparent astrophysical checks and instant demo examples.
+- **Browser demo** shows the interface with simulated results. It stays in the browser, even when you select your own file.
+- **Python API** runs the saved random forest classifier on a CSV, calculates features and returns diagnostic plots. Treat the scores as experimental.
 
-## What It Does
+## Try the demo
 
-1. **Load** a light curve (NASA TIC/KIC ID or upload CSV/FITS)
-2. **Analyze** with fast transit detection (BLS algorithm + detrending)
-3. **Vet** candidates using odd/even depth checks, secondary eclipse detection, and signal metrics
-4. **Export** a 1-page PDF report with plots, metrics, and interpretable reasons
+With Node.js 22 and npm, run the following from the repository root.
 
-**Demo Mode** provides 4 cached examples (confirmed planet, eclipsing binary, variable star, systematics) for instant offline results.
-
-## Architecture
-
-- **Frontend**: Next.js (PWA) on Vercel
-- **API**: FastAPI on Cloud Run
-- **Science**: BLS/TLS transit search, Wōtan detrending, rule-based vetting (optional ML)
-- **Data**: Lightkurve (MAST) + NASA Exoplanet Archive
-
-## Project Status
-
-🚧 **Early development** — built for a 48-hour hackathon demo. Core MVP in progress
-
-## Deployment
-
-### Production
-
-- **Frontend**: Deployed automatically to Vercel on push to `main`
-- **API**: Deployed automatically to Google Cloud Run on push to `main`
-- **Live URL**: [Coming Soon - ExoSense.app](https://exosense.vercel.app)
-
-### Development
-
-```bash
-# Start API server
-cd api && uvicorn main:app --reload --port 8000
-
-# Start frontend (separate terminal)
-cd frontend && npm run dev
+```sh
+cd frontend
+npm ci
+npm run dev
 ```
 
-See [docs/automated-deployment.md](./docs/automated-deployment.md) for CI/CD setup details.
+Open [127.0.0.1:3000](http://127.0.0.1:3000) and select **Use demo light curve**.
+The [sample CSV](frontend/public/sample-data/synthetic_light_curve.csv) is synthetic.
+
+## Run the classifier
+
+From the repository root, create a Python 3.11 virtual environment and activate it.
+On Windows use `py -3.11 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`.
+On macOS or Linux use `python3.11 -m venv .venv` and `source .venv/bin/activate`.
+
+```sh
+python -m pip install -e ./ml -r api/requirements.txt
+cd api
+python -m uvicorn main:app --host 127.0.0.1 --port 8000
+```
+
+Open [the API docs](http://127.0.0.1:8000/docs) to try the endpoints.
+In a second terminal at the repository root, submit the same sample to the model.
+
+```sh
+curl -F "file=@frontend/public/sample-data/synthetic_light_curve.csv" http://127.0.0.1:8000/analyze/
+```
+
+Use `curl.exe` in Windows PowerShell. The response includes the classification,
+confidence, measured features and plots. No cloud account or API key is required.
+
+## Project guide
+
+- [Frontend](frontend/README.md) and [API](api/README.md), including Docker instructions
+- [Model and data](ml/README.md) and [architecture](docs/architecture.md)
+- [Local checks](scripts/README.md)
+
+The repository has no automatic release workflow. The original hosting and credential
+retirement are tracked separately in [issue #22](https://github.com/jorgebaptista/exo-sense/issues/22).
