@@ -130,6 +130,7 @@ ml/models/*.onnx
 ml/data/cache/
 *.fits
 *.csv
+!frontend/public/sample-data/synthetic_light_curve.csv
 
 # Jupyter notebook checkpoints
 .ipynb_checkpoints

@@ -15,11 +15,8 @@ disallow_untyped_decorators = true
 [[tool.mypy.overrides]]
 module = [
     "matplotlib.*",
-    "lightkurve.*",
-    "astropy.*",
     "reportlab.*",
-    "detection.*",
-    "data.*"
+    "detection.*"
 ]
 ignore_missing_imports = true
 

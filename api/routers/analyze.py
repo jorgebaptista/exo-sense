@@ -5,7 +5,6 @@ import io
 import logging
 import time
 import uuid
-from pathlib import Path
 from typing import Annotated, Any
 
 import matplotlib
@@ -30,16 +29,6 @@ matplotlib.use("Agg")
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/analyze", tags=["analysis"])
-
-# Storage paths
-UPLOAD_DIR = Path("storage/uploads")
-PLOTS_DIR = Path("storage/plots")
-REPORTS_DIR = Path("storage/reports")
-
-# Ensure directories exist
-for directory in [UPLOAD_DIR, PLOTS_DIR, REPORTS_DIR]:
-    directory.mkdir(parents=True, exist_ok=True)
-# The ML model is loaded lazily via the model service when used in endpoints.
 
 
 def parse_light_curve_file(file_content: bytes, filename: str) -> dict[str, Any]:
@@ -73,16 +62,9 @@ def parse_light_curve_file(file_content: bytes, filename: str) -> dict[str, Any]
                 else:
                     raise ValueError("Could not identify time and flux columns")
 
-            # Extract data
-            time_data = df[time_col].dropna().values
-            flux_data = df[flux_col].dropna().values
-
-            # Ensure same length
-            min_length = min(len(time_data), len(flux_data))
-            time_data = time_data[:min_length]
-            flux_data = flux_data[:min_length]
-
-            return {"time": time_data, "flux": flux_data}
+            # A missing measurement must not shift later fluxes to earlier times.
+            samples = df.dropna(subset=[time_col, flux_col])
+            return {"time": samples[time_col].values, "flux": samples[flux_col].values}
 
         else:
             raise ValueError(f"Unsupported file format: {filename}")
@@ -300,24 +282,15 @@ async def analyze_light_curve(file: Annotated[UploadFile, File()]) -> AnalysisRe
     start_time = time.time()
 
     # Validate file
-    if not file.filename or not file.filename.lower().endswith((".csv", ".txt")):
-        raise HTTPException(
-            status_code=400, detail="Invalid file type. Supported: .csv, .txt"
-        )
+    if not file.filename or not file.filename.lower().endswith(".csv"):
+        raise HTTPException(status_code=400, detail="Expected a CSV light curve")
 
     # Generate unique analysis ID
     analysis_id = str(uuid.uuid4())
 
     try:
-        # Read file content
+        # The report uses the response payload, so no copy of an upload is needed.
         file_content = await file.read()
-
-        # Save uploaded file
-        file_path = UPLOAD_DIR / f"{analysis_id}_{file.filename}"
-        with open(file_path, "wb") as f:
-            f.write(file_content)
-
-        # Parse light curve data
         light_curve_data = parse_light_curve_file(file_content, file.filename)
 
         time_array = np.asarray(light_curve_data["time"], dtype=np.float64)

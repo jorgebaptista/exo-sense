@@ -14,11 +14,10 @@ python3.11 -m venv .venv
 source .venv/bin/activate
 
 # Install runtime and development dependencies
-pip install -r requirements.txt
-pip install -r requirements-dev.txt
+python -m pip install -e . -r requirements.txt -r requirements-dev.txt
 
 # Static analysis
-mypy src
+mypy . --explicit-package-bases
 ruff check .
 
 # Run unit tests
@@ -36,10 +35,11 @@ pytest -v --cov=src
 
 ### Ingestion pipeline
 
-Real survey data is now bundled in `src/data/`:
+The repository includes metadata for six Kepler curves. To use real samples
+for retraining, supply both of the following under `src/data/`.
 
-- `kepler_curated_catalog.csv` describes a small, hand-picked subset of Kepler targets with their dispositions and relative CSV filenames.
-- `light_curves/` stores the corresponding PDCSAP-flux light curves exported through the ingestion utilities.
+- `kepler_curated_catalog.csv` with target IDs, dispositions and relative CSV filenames
+- The corresponding light-curve CSVs in `light_curves/`
 
 The helper functions in `src/data/ingestion.py` provide:
 
@@ -51,4 +51,4 @@ The helper functions in `src/data/ingestion.py` provide:
 
 ## Artifacts
 
-Serialized models are written to `ml/artifacts/` as `exoplanet_classifier.joblib`. The artifact is created automatically when inference runs for the first time, or you can force regeneration by deleting the file and invoking `train_default_model()` manually.
+See [model artifacts](artifacts/README.md) for how the saved classifier is loaded.

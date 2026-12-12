@@ -64,7 +64,7 @@ run_check "ML Tests" "PYTHONPATH=src pytest tests/ -v" "$PROJECT_ROOT/ml"
 echo -e "\n${YELLOW}=== 🐳 DOCKER BUILD TEST ===${NC}"
 if command -v docker &> /dev/null && docker info &>/dev/null; then
     echo -e "${BLUE}🐳 Docker found and running - running build test${NC}"
-    run_check "Docker Build" "docker build -t exosense-api-test ." "$PROJECT_ROOT/api"
+    run_check "Docker Build" "docker build -f api/Dockerfile -t exosense-api-test ." "$PROJECT_ROOT"
     
     # Clean up test image
     docker rmi exosense-api-test &>/dev/null || true

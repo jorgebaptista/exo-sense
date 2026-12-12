@@ -17,8 +17,7 @@ export default function ExoplanetDetector() {
   const [results, setResults] = useState<Result | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const DEMO_FILE_PATH = '/sample-data/kepler_demo_light_curve.csv';
-  const DEMO_FILE_NAME = 'kepler_demo_light_curve.csv';
+  const DEMO_FILE_NAME = 'synthetic_light_curve.csv';
 
   // Generate random stars only on the client after mount to avoid SSR/CSR hydration mismatch
   type Star = {
@@ -105,7 +104,7 @@ export default function ExoplanetDetector() {
     setResults(null);
 
     try {
-      const response = await fetch(DEMO_FILE_PATH);
+      const response = await fetch(`/sample-data/${DEMO_FILE_NAME}`);
       if (!response.ok) {
         throw new Error('Failed to load demo dataset');
       }
@@ -172,10 +171,10 @@ export default function ExoplanetDetector() {
       <main className="max-w-5xl mx-auto px-6 py-12">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold text-white mb-4">
-            Hunt for Exoplanets with AI
+            Explore Exoplanet Detection
           </h2>
           <p className="text-lg text-slate-300">
-            Upload light curve data to detect potential exoplanets using machine learning
+            Try a synthetic light curve or choose your own file. All results are simulated in your browser.
           </p>
         </div>
 
@@ -256,9 +255,7 @@ export default function ExoplanetDetector() {
                 <AlertCircle className="w-8 h-8 text-amber-400" />
               )}
               <h3 className="text-2xl font-bold text-white">
-                {results.exoplanetDetected 
-                  ? 'Exoplanet Detected!' 
-                  : 'No Exoplanet Detected'}
+                Simulated result · {results.exoplanetDetected ? 'Exoplanet detected' : 'No exoplanet detected'}
               </h3>
             </div>
 
@@ -293,9 +290,9 @@ export default function ExoplanetDetector() {
             <div>
               <h3 className="text-lg font-semibold text-white mb-2">About</h3>
               <p className="text-slate-300 leading-relaxed">
-                This tool uses machine learning to analyze light curve data from space telescopes 
-                like Kepler and TESS. Upload your astronomical data to detect the telltale dimming 
-                patterns that indicate a planet passing in front of its host star.
+                A planet crossing in front of its star can cause a small dip in brightness.
+                This demo illustrates how a detection might look. It generates example values
+                from file size and random numbers without analyzing the light curve.
               </p>
             </div>
           </div>

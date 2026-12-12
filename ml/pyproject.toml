@@ -11,7 +11,8 @@ dependencies = [
     "numpy",
     "scipy",
     "pandas",
-    "scikit-learn",
+    # Match the checked-in classifier's serialization version.
+    "scikit-learn==1.7.2",
     "joblib",
 ]
 

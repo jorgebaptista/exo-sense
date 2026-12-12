@@ -1,0 +1,16 @@
+# Build from the repository root. Only include runtime sources and the classifier.
+**
+!api/
+api/**
+!api/requirements.txt
+!api/main.py
+!api/core/*.py
+!api/models/*.py
+!api/routers/*.py
+!api/services/*.py
+!ml/
+ml/**
+!ml/pyproject.toml
+!ml/artifacts/exoplanet_classifier.joblib
+!ml/src/**/*.py
+!ml/src/py.typed

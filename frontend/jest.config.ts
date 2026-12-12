@@ -11,6 +11,8 @@ const config: Config = {
   coverageProvider: 'v8',
   testEnvironment: 'jsdom',
   setupFilesAfterEnv: ['<rootDir>/jest.setup.ts'],
+  // Keep generated files (including older standalone builds) out of discovery.
+  modulePathIgnorePatterns: ['<rootDir>/[.]next/'],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },

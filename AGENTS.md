@@ -3,7 +3,7 @@
 > **Context**: See [README.md](./README.md) for project overview and [docs/architecture.md](./docs/architecture.md) for detailed structure.
 > **Goal**: Web platform for exoplanet detection using NASA light curves  
 > **Stack**: Next.js + FastAPI + Python ML  
-> **Deployment**: Google Cloud Run (API) + Vercel (Frontend)
+> **Status**: Parked hackathon prototype. Keep the demo local.
 > **🚨 CRITICAL**: Every session MUST end with 100% clean checks (MyPy, Ruff, ESLint, tests) across ALL folders. No exceptions.
 > **Always run MyPy, Ruff, ESLint and all tests in `frontend`, `api`, and `ml` before ending your session.**
 
@@ -18,14 +18,14 @@
 
 ## Quality Checks (Required before finishing)
 
-**Use the pre-commit scripts to avoid CI failures!**
+Install the [development dependencies](scripts/README.md) first.
 
 ```bash
 # Quick fix common issues
-./scripts/fix-all.sh
+bash scripts/fix-all.sh
 
 # Run all CI checks locally (RECOMMENDED)
-./scripts/pre-commit-checks.sh
+bash scripts/pre-commit-checks.sh
 
 # Or manually run individual checks:
 ```
@@ -49,7 +49,7 @@ cd api && python -m pip install -r requirements-dev.txt
 cd frontend && npx tsc --noEmit --listFiles | grep -E "(api|lib)" || echo "Check imports!"
 
 # Verify all components compile
-cd frontend && npm run build --dry-run 2>&1 | grep -E "(error|Error)" || echo "Build OK"
+cd frontend && npm run build
 ```
 
 ## API Endpoints
@@ -58,8 +58,7 @@ cd frontend && npm run build --dry-run 2>&1 | grep -E "(error|Error)" || echo "B
 - `POST /analyze/` → File upload + exoplanet detection  
 - `POST /report/generate` → PDF generation
 
-## Deployment
+## Local Docker build
 
-- **Google Cloud Run**: Docker container deployment (`api/` folder)
-- **Vercel**: Automatic frontend deployment (`frontend/` folder)
-- **Config**: `Dockerfile`, `cloudrun.yaml`, `.dockerignore` in `api/`
+Use the [repository root as the build context](api/README.md#local-docker-run)
+so the image contains the API and ML package.
