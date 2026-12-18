@@ -1,0 +1,43 @@
+{
+  "filename": "synthetic_light_curve.csv",
+  "result": {
+    "exoplanet_detected": true,
+    "confidence": 94.19,
+    "transit_depth": 0.009999999900000011,
+    "orbital_period": 0.8500000000000001,
+    "label": "planet",
+    "reasons": [
+      "Model confidence 94.2%",
+      "Transit depth 0.01000 (normalized flux units)",
+      "Transit coverage 11.76% of all cadences",
+      "Dominant period detected at 0.85 days"
+    ]
+  },
+  "metrics": {
+    "model_version": "0.1.0",
+    "probability": 0.9418792640222146,
+    "data_points": 17,
+    "feature_vector": {
+      "mean_flux": -0.0021176470376470615,
+      "median_flux": 0.0,
+      "std_flux": 0.0033233992354308427,
+      "min_flux": -0.009999999900000011,
+      "max_flux": 0.0,
+      "trend_slope": 8.164627857865652e-19,
+      "depth": 0.009999999900000011,
+      "depth_snr": 3.0089583291127924,
+      "transit_ratio": 0.11764705882352941,
+      "auto_corr_lag1": 0.42220956461620696,
+      "auto_corr_lag5": -0.11940982798153896,
+      "peak_power": 0.45829721569054266,
+      "dominant_period": 0.8500000000000001,
+      "skewness": -1.5887660392796645,
+      "kurtosis": 1.62796249485152
+    },
+    "signal_depth": 0.009999999900000011,
+    "signal_snr": 3.0089583291127924,
+    "transit_ratio": 0.11764705882352941,
+    "estimated_period_days": 0.8500000000000001,
+    "trend_slope": 8.164627857865652e-19
+  }
+}
