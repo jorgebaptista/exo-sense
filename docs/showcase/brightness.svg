@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="418" viewBox="0 0 1200 418" role="img" aria-labelledby="title desc">
+  <title id="title">Two dips in a synthetic light curve</title>
+  <desc id="desc">The light level falls by one percent at 0.3 days and again at 1.3 days. The two dips are one day apart.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0.5">
+      <stop stop-color="#11152d"/><stop offset="1" stop-color="#28154a"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0" y2="1">
+      <stop stop-color="#a78bfa" stop-opacity=".08"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="418" rx="20" fill="url(#sky)"/>
+  <g fill="#f3f1ff" font-family="system-ui, sans-serif">
+    <text x="54" y="61" font-size="32" font-weight="650">Relative brightness</text>
+    <text x="1120" y="59" font-size="22" text-anchor="end" fill="#c6b8fc">Synthetic sample  ·  17 measurements</text>
+    <g fill="#c4c4e3" font-size="19" text-anchor="end">
+      <path d="M108 132h1000" stroke="#484361" stroke-dasharray="4 6"/><text x="92" y="139">100%</text>
+      <path d="M108 218h1000" stroke="#484361" stroke-dasharray="4 6"/><text x="92" y="225">99.5%</text>
+      <path d="M108 304h1000" stroke="#484361" stroke-dasharray="4 6"/><text x="92" y="311">99%</text>
+    </g>
+    <path d="M108,132 L171,132 L233,201 L296,304 L358,201 L421,132 L483,132 L546,132 L608,132 L671,132 L733,132 L796,132 L858,201 L921,304 L983,201 L1046,132 L1108,132 Z" fill="url(#area)"/>
+    <polyline points="108,132 171,132 233,201 296,304 358,201 421,132 483,132 546,132 608,132 671,132 733,132 796,132 858,201 921,304 983,201 1046,132 1108,132" fill="none" stroke="#bca5ff" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="108" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="171" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="233" cy="201" r="5.5" fill="#ede7ff"/>
+    <circle cx="296" cy="304" r="8" fill="#50eed0"/>
+    <circle cx="358" cy="201" r="5.5" fill="#ede7ff"/>
+    <circle cx="421" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="483" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="546" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="608" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="671" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="733" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="796" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="858" cy="201" r="5.5" fill="#ede7ff"/>
+    <circle cx="921" cy="304" r="8" fill="#50eed0"/>
+    <circle cx="983" cy="201" r="5.5" fill="#ede7ff"/>
+    <circle cx="1046" cy="132" r="5.5" fill="#ede7ff"/>
+    <circle cx="1108" cy="132" r="5.5" fill="#ede7ff"/>
+    <g fill="#65f0d7" text-anchor="middle" font-size="22" font-weight="600">
+      <path stroke="#65f0d7" stroke-width="2" fill="none" d="M308 290H908M320 283l-12 7 12 7M896 283l12 7-12 7"/>
+      <text x="608" y="269">1 day between dips</text>
+    </g>
+    <g fill="#d0cbe8" text-anchor="middle" font-size="20">
+      <text x="108" y="352">0.0</text>
+      <text x="233" y="352">0.2</text>
+      <text x="358" y="352">0.4</text>
+      <text x="483" y="352">0.6</text>
+      <text x="608" y="352">0.8</text>
+      <text x="733" y="352">1.0</text>
+      <text x="858" y="352">1.2</text>
+      <text x="983" y="352">1.4</text>
+      <text x="1108" y="352">1.6</text>
+      <text x="608" y="393">Time (days)</text>
+    </g>
+  </g>
+</svg>
