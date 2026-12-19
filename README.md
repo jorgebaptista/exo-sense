@@ -1,6 +1,6 @@
 # ExoSense
 
-**NASA Space Apps Challenge 2025** · [Jorge Baptista](https://github.com/jorgebaptista) and [Diogo Porto](https://github.com/diogopipas)
+**NASA Space Apps Challenge 2025** · [Jorge Baptista](https://github.com/jorgebaptista), [Diogo Porto](https://github.com/diogopipas) and [Pablo Del Rosario](https://github.com/pdelrc)
 
 When a planet passes in front of its star, the star can appear a little dimmer.
 Can a classifier pick out that pattern in a series of brightness measurements?
@@ -35,7 +35,8 @@ reproducible prediction, [run the Python classifier](#run-the-classifier).
 ## How we built it
 
 - **Jorge Baptista** worked on the API endpoints, PDF reports, Docker packaging and automated checks. The API processes uploads in memory and returns plots with the prediction.
-- **Diogo Porto** built the Next.js interface and worked on feature extraction, model training and the Python inference service. The classifier uses 15 features, including dip depth and signal strength.
+- **Diogo Porto** built the Next.js interface for selecting a light curve and exploring simulated results.
+- **Pablo Del Rosario** developed the machine learning pipeline, including feature extraction and model training. The random forest uses 15 features, including dip depth and signal strength.
 
 The project is archived. Both parts run locally without cloud credentials.
 
